@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Vanshika! ✨🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #090616;
+      --glass-card: rgba(20, 15, 42, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --neon-pink: #ff4d8d;
+      --neon-violet: #9d4edd;
+      --neon-cyan: #00f5d4;
+      --neon-gold: #ffd166;
+      --text-main: #f8f7ff;
+      --text-muted: #b8b0d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 20px 16px;
+    }
+
+    /* Midnight Aurora Moving Orbs */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #1d1145 0%, #090616 70%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.55;
+      animation: driftOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #ff3b8b;
+      top: -80px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #7b2cbf;
+      bottom: -100px;
+      right: -80px;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      background: #00bbf9;
+      top: 42%;
+      left: 55%;
+      opacity: 0.32;
+      animation-delay: -8s;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.15); }
+    }
+
+    /* Ambient Floating Particles */
+    #ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .ambient-item {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-110vh) rotate(25deg) scale(1.15); opacity: 0; }
+    }
+
+    /* Flash Overlay for Screen 1 Light-Up */
+    #lightFlash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #ffffff 0%, #ffd166 45%, #ff4d8d 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      transition: opacity 0.45s ease;
+    }
+
+    #lightFlash.active {
+      opacity: 1;
+    }
+
+    /* Sound Control */
+    .sound-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      background: rgba(25, 19, 52, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sound-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--neon-pink);
+    }
+
+    /* Main Container & Dark Glass Cards */
+    .container {
+      width: 100%;
+      max-width: 460px;
+      z-index: 10;
+      position: relative;
+    }
+
+    .step {
+      display: none;
+      background: var(--glass-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 77, 141, 0.16);
+      border: 1px solid rgba(255, 77, 141, 0.38);
+      color: #ff85b3;
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    h1 { font-size: 1.68rem; margin-bottom: 10px; }
+    h2 { font-size: 1.42rem; margin-bottom: 10px; }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ff6ba6 0%, #ffd166 50%, #00f5d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    /* Buttons */
+    .btn-neon {
+      background: linear-gradient(135deg, #ff3b8b 0%, #8338ec 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 59, 139, 0.38);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 290px;
+    }
+
+    .btn-neon:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(255, 59, 139, 0.52);
+    }
+
+    .btn-neon:active {
+      transform: scale(0.97);
+    }
+
+    /* Sticker Styling on Dark Glass */
+    .sticker-badge-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 26px;
+      padding: 6px;
+      box-shadow: 0 12px 30px rgba(255, 77, 141, 0.28);
+      margin: 0 auto 14px;
+    }
+
+    .chibi-sticker {
+      width: 126px;
+      height: 126px;
+      object-fit: contain;
+      border-radius: 20px;
+      display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .chibi-sticker.xs {
+      width: 84px;
+      height: 84px;
+      border-radius: 16px;
+    }
+
+    .anim-wiggle {
+      animation: stickerWiggle 3s ease-in-out infinite;
+    }
+
+    @keyframes stickerWiggle {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+
+    .anim-celebrate {
+      animation: stickerCelebrate 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate !important;
+    }
+
+    @keyframes stickerCelebrate {
+      0% { transform: translateY(0) rotate(-4deg) scale(1); }
+      100% { transform: translateY(-12px) rotate(4deg) scale(1.07); }
+    }
+
+    /* =========================================
+       SCREEN 1: MAGICAL LIGHT-UP ENTRY
+       ========================================= */
+    .magic-star-stage {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin: 12px auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 209, 102, 0.45);
+      animation: ripplePulse 2.2s ease-out infinite;
+    }
+
+    .pulse-ring:nth-child(2) {
+      animation-delay: 1.1s;
+    }
+
+    @keyframes ripplePulse {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    .magic-orb-btn {
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff6cc 0%, #ffd166 45%, #ff4d8d 100%);
+      box-shadow: 0 0 40px rgba(255, 209, 102, 0.7), 0 0 80px rgba(255, 77, 141, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      z-index: 2;
+      animation: floatStar 2.6s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+
+    .magic-star-stage:hover .magic-orb-btn {
+      transform: scale(1.08);
+    }
+
+    @keyframes floatStar {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-8px) rotate(4deg); }
+    }
+
+    /* =========================================
+       SCREEN 2: VIP SECURITY SCANNER
+       ========================================= */
+    .scanner-box {
+      background: rgba(10, 8, 26, 0.65);
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      border-radius: 20px;
+      padding: 16px;
+      margin: 12px 0 20px;
+      text-align: left;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #00f5d4, #ff4d8d);
+      border-radius: 999px;
+      transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scan-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      margin-bottom: 9px;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .scan-item.revealed {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .scan-item:last-child {
+      margin-bottom: 0;
+      border: 1px solid rgba(255, 77, 141, 0.35);
+      background: rgba(255, 77, 141, 0.12);
+    }
+
+    /* =========================================
+       SCREEN 3: ANIMATED BIRTHDAY CAKE
+       ========================================= */
+    .cake-stage {
+      position: relative;
+      width: 240px;
+      height: 195px;
+      margin: 4px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .tier-drop-1 { animation: tierDrop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+    .tier-drop-2 { animation: tierDrop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s backwards; }
+    .tier-drop-3 { animation: tierDrop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s backwards; }
+
+    @keyframes tierDrop {
+      from { opacity: 0; transform: translateY(-28px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .flame-group {
+      transform-origin: 120px 44px;
+      animation: flicker 0.85s ease-in-out infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .flame-group.blown {
+      opacity: 0;
+      transform: scale(0.1) translateY(-15px);
+      pointer-events: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.08, 0.94) rotate(2deg); }
+      100% { transform: scale(0.96, 1.06) rotate(-1deg); }
+    }
+
+    .smoke-puff {
+      opacity: 0;
+      fill: #d8d2ea;
+    }
+
+    .smoke-puff.active {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.6); }
+      100% { opacity: 0; transform: translateY(-38px) translateX(8px) scale(1.8); }
+    }
+
+    .tap-hint {
+      font-size: 0.86rem;
+      color: var(--neon-gold);
+      font-weight: 600;
+      margin-bottom: 12px;
+      animation: pulseText 1.5s infinite;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    .birthday-banner {
+      display: none;
+      margin: 8px 0 18px;
+      padding: 15px 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.2), rgba(157, 78, 221, 0.22));
+      border: 1px solid rgba(255, 209, 102, 0.38);
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .birthday-banner.show {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* =========================================
+       SCREEN 4: 3 BALLOON POP GAME
+       ========================================= */
+    .balloons-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 10px 0 16px;
+      min-height: 112px;
+      align-items: center;
+    }
+
+    .balloon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease;
+      animation: swayBalloon 2.8s ease-in-out infinite;
+    }
+
+    .balloon-btn:nth-child(2) { animation-delay: -0.9s; }
+    .balloon-btn:nth-child(3) { animation-delay: -1.8s; }
+
+    @keyframes swayBalloon {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    .balloon-btn.popped {
+      transform: scale(1.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease-out, opacity 0.22s ease-out;
+    }
+
+    .titles-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .title-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 13px 15px;
+      text-align: left;
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .title-card h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.98rem;
+      color: var(--neon-cyan);
+      margin-bottom: 4px;
+    }
+
+    .title-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* =========================================
+       SCREEN 5: FUNNY ENGLISH LETTER
+       ========================================= */
+    .letter-card {
+      background: linear-gradient(160deg, rgba(30, 22, 62, 0.9), rgba(16, 12, 36, 0.95));
+      border: 1px solid rgba(255, 209, 102, 0.28);
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: left;
+      margin-bottom: 20px;
+      position: relative;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .letter-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .letter-heading {
+      font-family: 'Caveat', cursive;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--neon-gold);
+      line-height: 1.15;
+    }
+
+    .letter-text p {
+      font-size: 0.92rem;
+      line-height: 1.68;
+      color: #e6e1f7;
+      margin-bottom: 12px;
+    }
+
+    .hl-cyan {
+      color: var(--neon-cyan);
+      font-weight: 700;
+    }
+
+    .hl-pink {
+      color: #ff7eb3;
+      font-weight: 700;
+    }
+
+    .letter-sign {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: #ff85b3;
+      text-align: right;
+      margin-top: 6px;
+    }
+
+    /* =========================================
+       SCREEN 6: 9:16 INSTAGRAM REEL + PARTY DEAL
+       ========================================= */
+    .reel-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 268px;
+      aspect-ratio: 9 / 16;
+      margin: 8px auto 14px;
+      border-radius: 26px;
+      padding: 3px;
+      background: linear-gradient(135deg, #ff4d8d, #ffd166, #9d4edd, #00f5d4);
+      box-shadow: 0 18px 45px rgba(255, 77, 141, 0.32), 0 0 30px rgba(157, 78, 221, 0.25);
+    }
+
+    .reel-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 23px;
+      overflow: hidden;
+      background: #070510;
+      position: relative;
+    }
+
+    .reel-inner video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reel-overlay-top {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 4;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    .reel-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .reel-side-icons {
+      position: absolute;
+      right: 12px;
+      bottom: 62px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 1.25rem;
+      pointer-events: none;
+      z-index: 4;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+    }
+
+    .reel-caption-bar {
+      position: absolute;
+      bottom: 44px;
+      left: 12px;
+      right: 44px;
+      text-align: left;
+      pointer-events: none;
+      z-index: 4;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .reel-caption-bar span {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .video-picker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--neon-cyan);
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 18px;
+      text-decoration: underline;
+    }
+
+    /* Funny Party Treat Agreement Box */
+    .deal-box {
+      background: rgba(12, 9, 30, 0.75);
+      border: 1px solid rgba(255, 77, 141, 0.35);
+      border-radius: 22px;
+      padding: 20px 16px;
+      position: relative;
+      overflow: hidden;
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .deal-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .deal-sub {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .deal-btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      width: 100%;
+      min-height: 48px;
+    }
+
+    .btn-deal-yes {
+      background: linear-gradient(135deg, #00f5d4 0%, #00bbf9 100%);
+      color: #070514;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 245, 212, 0.32);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 5;
+    }
+
+    .btn-deal-no {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, left 0.22s ease, top 0.22s ease;
+      z-index: 4;
+    }
+
+    .deal-locked {
+      display: none;
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .deal-locked.show {
+      display: block;
+    }
+
+    .btn-replay {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-replay:hover {
+      background: rgba(255, 77, 141, 0.25);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Midnight Aurora Background -->
+  <div class="aurora-bg">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <!-- Floating Particles -->
+  <div id="ambient-layer"></div>
+
+  <!-- Light-Up Flash Overlay -->
+  <div id="lightFlash"></div>
+
+  <!-- Sound Control -->
+  <button class="sound-btn" id="soundToggle" onclick="toggleSound()">
+    <span id="soundIcon">🔊</span>
+    <span id="soundLabel">Sound On</span>
+  </button>
+
+  <main class="container">
+
+    <!-- =========================================
+         SCREEN 1: MAGICAL LIGHT-UP ENTRY
+         ========================================= -->
+    <section class="step active" id="step-1">
+      <div class="pill-badge">Top Secret Birthday Drop ✨</div>
+      <h1>It’s way too dark in here...</h1>
+      <p class="subtitle">
+        Tap the glowing magic star below to light up <span class="gradient-text" style="font-weight:700;">Vanshika’s Birthday</span>! 🌟
+      </p>
+
+      <div class="magic-star-stage" onclick="triggerLightUp()">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="magic-orb-btn">✨</div>
+      </div>
+
+      <p style="font-size: 0.84rem; color: var(--neon-gold); font-weight: 600;">
+        (Tap the glowing star to begin)
+      </p>
+    </section>
+
+    <!-- =========================================
+         SCREEN 2: VIP SECURITY CHECK
+         ========================================= -->
+    <section class="step" id="step-2">
+      <div class="pill-badge">VIP Security Scanner 🚨</div>
+
+      <div class="sticker-badge-wrap anim-wiggle">
+        <img src="vanshika_sticker_1.png" alt="Vanshika VIP Sticker" class="chibi-sticker" />
+      </div>
+
+      <h2>Identity Verification: <span class="gradient-text">Vanshika</span></h2>
+
+      <div class="scanner-box">
+        <div class="progress-track">
+          <div class="progress-fill" id="scanBar"></div>
+        </div>
+
+        <div class="scan-item" id="scanItem1">
+          <span>✅</span>
+          <div><strong>Smile Scan:</strong> 100% loud, contagious <em>hasi</em> detected!</div>
+        </div>
+
+        <div class="scan-item" id="scanItem2">
+          <span>🥊</span>
+          <div><strong>History Check:</strong> Went from childhood Tom &amp; Jerry enemies to ultimate besties.</div>
+        </div>
+
+        <div class="scan-item" id="scanItem3">
+          <span>🤫</span>
+          <div><strong>THREAT LEVEL MAX:</strong> Knows ALL my secrets (handle with extreme care!).</div>
+        </div>
+      </div>
+
+      <button class="btn-neon" id="scanNextBtn" style="opacity: 0.5; pointer-events: none;" onclick="goToStep(3)">
+        <span>Access Granted – Enter Party</span>
+        <span>🎉</span>
+      </button>
+    </section>
+
+    <!-- =========================================
+         SCREEN 3: ANIMATED BIRTHDAY CAKE
+         ========================================= -->
+    <section class="step" id="step-3">
+      <div class="pill-badge">Make a Wish 🎂</div>
+
+      <div class="sticker-badge-wrap" id="cakeStickerWrap">
+        <img src="vanshika_sticker_2.png" alt="Vanshika Birthday Hat" class="chibi-sticker" />
+      </div>
+
+      <h2 id="cakeHeading">Make a wish &amp; tap the candle to blow it out! 🕯️</h2>
+      <p class="tap-hint" id="tapHint">(Tap directly on the glowing flame)</p>
+
+      <div class="cake-stage" onclick="blowCandle()">
+        <svg viewBox="0 0 240 195" width="240" height="195">
+          <defs>
+            <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffd166" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#ffd166" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Plate -->
+          <ellipse cx="120" cy="176" rx="92" ry="11" fill="rgba(255,255,255,0.16)" />
+          <ellipse cx="120" cy="173" rx="84" ry="7" fill="rgba(255,255,255,0.35)" />
+
+          <!-- Bottom Tier -->
+          <g class="tier-drop-1">
+            <rect x="48" y="122" width="144" height="50" rx="14" fill="#ff4d8d" />
+            <path d="M48 134 Q60 146 72 134 Q84 146 96 134 Q108 146 120 134 Q132 146 144 134 Q156 146 168 134 Q180 146 192 134 L192 126 Q192 120 180 120 L60 120 Q48 120 48 126 Z" fill="#fff0f6" />
+            <circle cx="70" cy="154" r="3" fill="#00f5d4" />
+            <circle cx="100" cy="158" r="3" fill="#ffd166" />
+            <circle cx="132" cy="152" r="3" fill="#00f5d4" />
+            <circle cx="164" cy="157" r="3" fill="#ffd166" />
+          </g>
+
+          <!-- Top Tier -->
+          <g class="tier-drop-2">
+            <rect x="68" y="82" width="104" height="42" rx="12" fill="#9d4edd" />
+            <path d="M68 92 Q78 103 88 92 Q98 103 108 92 Q118 103 128 92 Q138 103 148 92 Q158 103 172 92 L172 86 Q172 80 160 80 L80 80 Q68 80 68 86 Z" fill="#ffffff" />
+            <circle cx="90" cy="108" r="2.8" fill="#ffd166" />
+            <circle cx="120" cy="110" r="2.8" fill="#00f5d4" />
+            <circle cx="150" cy="107" r="2.8" fill="#ff85b3" />
+          </g>
+
+          <!-- Candle & Flame -->
+          <g class="tier-drop-3">
+            <rect x="114" y="48" width="12" height="32" rx="4" fill="#fff" />
+            <path d="M114 56 L126 62 M114 66 L126 72" stroke="#ff4d8d" stroke-width="3" />
+            <line x1="120" y1="43" x2="120" y2="48" stroke="#ffd166" stroke-width="2" stroke-linecap="round" />
+
+            <circle class="smoke-puff" id="smoke1" cx="120" cy="40" r="5" />
+            <circle class="smoke-puff" id="smoke2" cx="116" cy="36" r="4" style="animation-delay: 0.2s;" />
+            <circle class="smoke-puff" id="smoke3" cx="124" cy="34" r="4.5" style="animation-delay: 0.35s;" />
+
+            <g class="flame-group" id="candleFlame">
+              <circle cx="120" cy="32" r="28" fill="url(#flameGlow)" />
+              <path d="M120 14 C129 25, 130 37, 120 42 C110 37, 111 25, 120 14 Z" fill="#ff9f1c" />
+              <path d="M120 21 C125 28, 125 35, 120 39 C115 35, 115 28, 120 21 Z" fill="#fff3b0" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="birthday-banner" id="birthdayBanner">
+        <h3 style="font-family:'Space Grotesk',sans-serif; color: var(--neon-gold); margin-bottom: 4px;">
+          Happy Birthday, Vanshika! 🎂✨
+        </h3>
+        <p style="font-size: 0.88rem; color: var(--text-main); line-height: 1.5;">
+          Wish maang li? Ab party treat confirm karo, warna purane kaand leak kar dunga! 😂🍕
+        </p>
+      </div>
+
+      <button class="btn-neon" id="cakeNextBtn" style="display: none;" onclick="goToStep(4)">
+        <span>Pop Your Titles</span>
+        <span>🎈</span>
+      </button>
+    </section>
+
+    <!-- =========================================
+         SCREEN 4: 3 BALLOON POPS
+         ========================================= -->
+    <section class="step" id="step-4">
+      <div class="pill-badge">Balloon Pop Challenge 🎈</div>
+
+      <div class="sticker-badge-wrap anim-wiggle">
+        <img src="vanshika_sticker_3.png" alt="Vanshika Secret Keeper" class="chibi-sticker" />
+      </div>
+
+      <h2>Tap all 3 balloons to unlock your official titles!</h2>
+      <p class="subtitle" style="margin-bottom: 8px;" id="balloonCounter">
+        0 of 3 popped 💥
+      </p>
+
+      <div class="balloons-row" id="balloonsRow">
+        <!-- Balloon 1 -->
+        <button class="balloon-btn" onclick="popBalloon(this, 0)">
+          <svg width="68" height="92" viewBox="0 0 68 92">
+            <ellipse cx="34" cy="34" rx="26" ry="31" fill="#ff4d8d" />
+            <ellipse cx="25" cy="22" rx="6" ry="10" fill="rgba(255,255,255,0.35)" transform="rotate(-20 25 22)" />
+            <polygon points="34,65 29,71 39,71" fill="#ff4d8d" />
+            <path d="M34 71 Q30 80 35 90" stroke="#ffd166" stroke-width="2" fill="none" />
+          </svg>
+        </button>
+
+        <!-- Balloon 2 -->
+        <button class="balloon-btn" onclick="popBalloon(this, 1)">
+          <svg width="68" height="92" viewBox="0 0 68 92">
+            <ellipse cx="34" cy="34" rx="26" ry="31" fill="#9d4edd" />
+            <ellipse cx="25" cy="22" rx="6" ry="10" fill="rgba(255,255,255,0.35)" transform="rotate(-20 25 22)" />
+            <polygon points="34,65 29,71 39,71" fill="#9d4edd" />
+            <path d="M34 71 Q38 80 33 90" stroke="#00f5d4" stroke-width="2" fill="none" />
+          </svg>
+        </button>
+
+        <!-- Balloon 3 -->
+        <button class="balloon-btn" onclick="popBalloon(this, 2)">
+          <svg width="68" height="92" viewBox="0 0 68 92">
+            <ellipse cx="34" cy="34" rx="26" ry="31" fill="#00bbf9" />
+            <ellipse cx="25" cy="22" rx="6" ry="10" fill="rgba(255,255,255,0.35)" transform="rotate(-20 25 22)" />
+            <polygon points="34,65 29,71 39,71" fill="#00bbf9" />
+            <path d="M34 71 Q30 80 35 90" stroke="#ff85b3" stroke-width="2" fill="none" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="titles-stack" id="titlesStack"></div>
+
+      <button class="btn-neon" id="balloonsNextBtn" style="display: none;" onclick="goToStep(5)">
+        <span>Open Your Note</span>
+        <span>💌</span>
+      </button>
+    </section>
+
+    <!-- =========================================
+         SCREEN 5: FUNNY ENGLISH LETTER
+         ========================================= -->
+    <section class="step" id="step-5">
+      <div class="pill-badge">Official Statement 📜</div>
+
+      <div class="letter-card">
+        <div class="letter-top-row">
+          <div class="letter-heading">Happy Birthday, Vanshika! 🎂😂</div>
+          <div class="sticker-badge-wrap" style="margin:0; padding:4px; border-radius:18px;">
+            <img src="vanshika_sticker_4.png" alt="Vanshika Cute Blushing" class="chibi-sticker xs" />
+          </div>
+        </div>
+
+        <div class="letter-text">
+          <p>
+            Honestly, if someone told our younger selves—back when we were busy fighting like <span class="hl-cyan">Tom &amp; Jerry</span> in the same class—that we’d end up becoming best friends, neither of us would have believed it!
+          </p>
+          <p>
+            Officially, I’m your <span class="hl-pink">Chacha</span> (so please show some respect 👑), even though we’re literally the exact same age and share the exact same single braincell. Somehow, you went from my childhood arch-nemesis to the one person who knows <strong>all my secrets</strong>—which technically makes you my best friend <em>and</em> my biggest security threat. 🕵️‍♀️🤫
+          </p>
+          <p>
+            Thanks for keeping my secrets safe (so far) and always bringing that loud, contagious laugh everywhere you go. Have the craziest birthday—and remember, no leaking old stories today! 🎉🍕
+          </p>
+        </div>
+
+        <div class="letter-sign">– Your Favorite Chacha &amp; Partner-in-Crime 😎</div>
+      </div>
+
+      <button class="btn-neon" onclick="goToStep(6)">
+        <span>Watch Memory Reel</span>
+        <span>🎬</span>
+      </button>
+    </section>
+
+    <!-- =========================================
+         SCREEN 6: 9:16 INSTAGRAM REEL + PARTY DEAL
+         ========================================= -->
+    <section class="step" id="step-6">
+      <div class="pill-badge">Birthday Reel 🎬</div>
+      <h2>One Last Surprise For You... ✨</h2>
+
+      <!-- 9:16 Vertical Instagram Reel Frame -->
+      <div class="reel-wrapper">
+        <div class="reel-inner">
+          <div class="reel-overlay-top">
+            <div class="reel-tag">🎥 Reels</div>
+            <div style="font-size: 1rem;">✨</div>
+          </div>
+
+          <video id="memoryVideo" src="video.mp4" controls playsinline loop></video>
+
+          <div class="reel-side-icons">
+            <span>❤️</span>
+            <span>😂</span>
+            <span>🎂</span>
+          </div>
+
+          <div class="reel-caption-bar">
+            <span>@vanshika • Tom &amp; Jerry to Besties 💖</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional local file tester for preview -->
+      <label class="video-picker-label">
+        <span>📱 Test a vertical video from your phone</span>
+        <input type="file" accept="video/*" style="display:none;" onchange="loadLocalVideo(event)" />
+      </label>
+
+      <!-- Funny Party Treat Agreement Box -->
+      <div class="deal-box" id="dealBox">
+        <div id="dealQuestion" style="width: 100%;">
+          <h3>Quick Deal 🤝🍕</h3>
+          <p class="deal-sub">Website pasand aayi? Ab batao birthday party treat kab de rahi ho?</p>
+          <div class="deal-btn-row">
+            <button class="btn-deal-yes" id="dealYesBtn" onclick="acceptDeal()">Yes! Kal hi treat pakki 🥳🍕</button>
+            <button class="btn-deal-no" id="dealNoBtn" onmouseover="dodgeDealNo()" ontouchstart="dodgeDealNo(event)" onclick="dodgeDealNo(event)">Paise nahi hain 🙈</button>
+          </div>
+        </div>
+
+        <div class="deal-locked" id="dealLocked">
+          <div style="font-size: 2.1rem; margin-bottom: 4px;">🥳🍕📸</div>
+          <h3 style="color: var(--neon-cyan);">Deal Locked! Screenshot le liya hai!</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
+            Ab kal party se mukar nahi sakti. Happiest Birthday again, Vanshika! 🎂✨
+          </p>
+          <button class="btn-replay" onclick="replayAll()">Replay Surprise 🔄</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================
+       1. AMBIENT PARTICLES
+       ========================================= */
+    const ambientLayer = document.getElementById('ambient-layer');
+    const symbols = ['✨', '💖', '🎂', '💫', '🎉', '⚡'];
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement('div');
+      el.className = 'ambient-item';
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (13 + Math.random() * 11) + 'px';
+      el.style.animationDuration = (9 + Math.random() * 9) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      ambientLayer.appendChild(el);
+    }
+
+    /* =========================================
+       2. SOFT AUDIO ENGINE
+       ========================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+    let masterGain = null;
+    let loopTimer = null;
+    let currentTrack = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        audioCtx = new AudioContext();
+
+        const warmFilter = audioCtx.createBiquadFilter();
+        warmFilter.type = 'lowpass';
+        warmFilter.frequency.value = 1800;
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = soundEnabled ? 0.6 : 0;
+
+        warmFilter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        audioCtx._inputNode = warmFilter;
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    ['touchstart', 'pointerdown', 'click'].forEach(evt => {
+      document.addEventListener(evt, () => {
+        if (soundEnabled) initAudio();
+      }, { passive: true });
+    });
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'Sound On' : 'Muted';
+      if (soundEnabled) {
+        initAudio();
+        if (masterGain) masterGain.gain.setTargetAtTime(0.6, audioCtx.currentTime, 0.08);
+      } else {
+        if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.08);
+      }
+    }
+
+    function playPluck(freq, time, duration, volume = 0.14) {
+      if (!soundEnabled || !audioCtx) return;
+      const dest = audioCtx._inputNode || audioCtx.destination;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, time);
+      g.gain.setValueAtTime(0.0001, time);
+      g.gain.linearRampToValueAtTime(volume, time + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+      osc.connect(g);
+      g.connect(dest);
+      osc.start(time);
+      osc.stop(time + duration + 0.04);
+    }
+
+    function playSfx(type) {
+      initAudio();
+      if (!soundEnabled || !audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      if (type === 'magic') {
+        [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => {
+          playPluck(f, now + i * 0.065, 0.9, 0.16);
+        });
+      } else if (type === 'beep') {
+        playPluck(880, now, 0.18, 0.1);
+      } else if (type === 'blow') {
+        [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => {
+          playPluck(f, now + i * 0.07, 0.95, 0.13);
+        });
+      } else if (type === 'pop') {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.09);
+        g.gain.setValueAtTime(0.22, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(g);
+        g.connect(audioCtx._inputNode || audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      } else if (type === 'dodge') {
+        playPluck(620, now, 0.2, 0.11);
+        playPluck(460, now + 0.08, 0.25, 0.11);
+      } else if (type === 'yes') {
+        [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98].forEach((f, idx) => {
+          playPluck(f, now + idx * 0.07, 1.0, 0.15);
+        });
+      }
+    }
+
+    function stopBgMusic() {
+      if (loopTimer) {
+        clearTimeout(loopTimer);
+        loopTimer = null;
+      }
+      currentTrack = null;
+    }
+
+    function startBirthdayMelody() {
+      initAudio();
+      if (currentTrack === 'birthday') return;
+      stopBgMusic();
+      currentTrack = 'birthday';
+
+      const beat = 0.42;
+      const notes = [
+        [392.00, 0.75, 0], [392.00, 0.25, 0.75],
+        [440.00, 1.0,  1.0], [392.00, 1.0,  2.0], [523.25, 1.0, 3.0],
+        [493.88, 2.0,  4.0],
+        [392.00, 0.75, 6.0], [392.00, 0.25, 6.75],
+        [440.00, 1.0,  7.0], [392.00, 1.0,  8.0], [587.33, 1.0, 9.0],
+        [523.25, 2.0, 10.0],
+        [392.00, 0.75, 12.0], [392.00, 0.25, 12.75],
+        [783.99, 1.0, 13.0], [659.25, 1.0, 14.0], [523.25, 1.0, 15.0],
+        [493.88, 1.0, 16.0], [440.00, 1.5, 17.0],
+        [698.46, 0.75, 18.75], [698.46, 0.25, 19.5],
+        [659.25, 1.0, 19.75], [523.25, 1.0, 20.75], [587.33, 1.0, 21.75],
+        [523.25, 2.2, 22.75]
+      ];
+      const totalMs = 26 * beat * 1000;
+
+      function loopNotes() {
+        if (currentTrack !== 'birthday') return;
+        const t0 = audioCtx ? audioCtx.currentTime + 0.05 : 0;
+        if (audioCtx) {
+          notes.forEach(([freq, dur, startBeat]) => {
+            playPluck(freq, t0 + startBeat * beat, Math.max(0.7, dur * beat * 1.4), 0.13);
+          });
+        }
+        loopTimer = setTimeout(loopNotes, totalMs);
+      }
+      loopNotes();
+    }
+
+    /* =========================================
+       3. NAVIGATION & SCREEN LOGIC
+       ========================================= */
+    function goToStep(num) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('step-' + num);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      if (num === 2) {
+        runSecurityScan();
+      } else if (num === 6) {
+        stopBgMusic();
+        const vid = document.getElementById('memoryVideo');
+        if (vid) {
+          vid.play().catch(() => {});
+        }
+      }
+    }
+
+    /* Screen 1: Magical Light Up */
+    function triggerLightUp() {
+      playSfx('magic');
+      const flash = document.getElementById('lightFlash');
+      flash.classList.add('active');
+
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 55,
+          spread: 75,
+          origin: { y: 0.5 },
+          colors: ['#ffd166', '#ff4d8d', '#00f5d4', '#ffffff']
+        });
+      }
+
+      setTimeout(() => {
+        flash.classList.remove('active');
+        goToStep(2);
+      }, 420);
+    }
+
+    /* Screen 2: VIP Security Scanner */
+    function runSecurityScan() {
+      const bar = document.getElementById('scanBar');
+      const btn = document.getElementById('scanNextBtn');
+      bar.style.width = '0%';
+      btn.style.opacity = '0.5';
+      btn.style.pointerEvents = 'none';
+      ['scanItem1', 'scanItem2', 'scanItem3'].forEach(id => {
+        document.getElementById(id).classList.remove('revealed');
+      });
+
+      setTimeout(() => { bar.style.width = '100%'; }, 120);
+
+      setTimeout(() => {
+        playSfx('beep');
+        document.getElementById('scanItem1').classList.add('revealed');
+      }, 550);
+
+      setTimeout(() => {
+        playSfx('beep');
+        document.getElementById('scanItem2').classList.add('revealed');
+      }, 1100);
+
+      setTimeout(() => {
+        playSfx('beep');
+        document.getElementById('scanItem3').classList.add('revealed');
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
+      }, 1650);
+    }
+
+    /* Screen 3: Candle Blow */
+    let candleBlown = false;
+    function blowCandle() {
+      if (candleBlown) return;
+      candleBlown = true;
+      playSfx('blow');
+
+      document.getElementById('candleFlame').classList.add('blown');
+      ['smoke1', 'smoke2', 'smoke3'].forEach(id => {
+        document.getElementById(id).classList.add('active');
+      });
+
+      document.getElementById('cakeStickerWrap').classList.add('anim-celebrate');
+      document.getElementById('cakeHeading').textContent = 'Woohoo! Wish Locked! 🌟';
+      document.getElementById('tapHint').style.display = 'none';
+      document.getElementById('birthdayBanner').classList.add('show');
+      document.getElementById('cakeNextBtn').style.display = 'inline-flex';
+
+      setTimeout(startBirthdayMelody, 400);
+
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 65,
+          spread: 70,
+          origin: { y: 0.55 },
+          colors: ['#ff4d8d', '#ffd166', '#00f5d4', '#9d4edd']
+        });
+      }
+    }
+
+    /* Screen 4: 3 Balloon Pops */
+    const balloonTitles = [
+      {
+        title: "1. My Personal FBI Agent 🕵️‍♀️",
+        desc: "Mere saare raaz jaanti hai—isliye isse panga lena matlab khud ke pair par kulhadi maarna!"
+      },
+      {
+        title: "2. Ex-Dushman, Permanent Bestie 🥊💖",
+        desc: "Same age, saath padhe, aur bachpan mein itna lade ki kisi ne nahi socha tha ek din best friends ban jayenge!"
+      },
+      {
+        title: "3. Respect Karo, Chacha Hoon Tumhara 👑😂",
+        desc: "Rishte mein bhale hi main Chacha lagta hoon, par harkatein hum dono ki ek hi level ki hain!"
+      }
+    ];
+    let poppedCount = 0;
+
+    function popBalloon(btnEl, idx) {
+      if (btnEl.classList.contains('popped')) return;
+      btnEl.classList.add('popped');
+      playSfx('pop');
+      poppedCount++;
+
+      document.getElementById('balloonCounter').textContent = `${poppedCount} of 3 popped 💥`;
+
+      const stack = document.getElementById('titlesStack');
+      const card = document.createElement('div');
+      card.className = 'title-card';
+      card.innerHTML = `<h4>${balloonTitles[idx].title}</h4><p>${balloonTitles[idx].desc}</p>`;
+      stack.appendChild(card);
+
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 25,
+          spread: 50,
+          origin: { y: 0.45 },
+          colors: ['#ff4d8d', '#00f5d4', '#ffd166']
+        });
+      }
+
+      if (poppedCount === 3) {
+        document.getElementById('balloonsRow').style.display = 'none';
+        document.getElementById('balloonsNextBtn').style.display = 'inline-flex';
+      }
+    }
+
+    /* Screen 6: Local Video Previewer & Runaway Deal Box */
+    function loadLocalVideo(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const vid = document.getElementById('memoryVideo');
+      vid.src = url;
+      vid.play();
+    }
+
+    let dealDodgeCount = 0;
+    const funnyDealTexts = [
+      "Bahane nahi chalenge 😜",
+      "Too slow! 🙈",
+      "Chacha se kanjoosi? 😂",
+      "Just tap Yes! 🍕",
+      "Can't escape treat! 🏃‍♀️"
+    ];
+
+    function dodgeDealNo(e) {
+      if (e) e.preventDefault();
+      playSfx('dodge');
+
+      const noBtn = document.getElementById('dealNoBtn');
+      const yesBtn = document.getElementById('dealYesBtn');
+      const box = document.getElementById('dealBox');
+
+      const boxRect = box.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = Math.max(16, boxRect.width - btnRect.width - 24);
+      const maxY = Math.max(16, boxRect.height - btnRect.height - 20);
+
+      const randX = Math.floor(Math.random() * maxX) + 10;
+      const randY = Math.floor(Math.random() * maxY) + 10;
+
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = randX + 'px';
+      noBtn.style.top = randY + 'px';
+      noBtn.textContent = funnyDealTexts[dealDodgeCount % funnyDealTexts.length];
+
+      dealDodgeCount++;
+      const scale = Math.min(1.32, 1 + dealDodgeCount * 0.07);
+      yesBtn.style.transform = `scale(${scale})`;
+    }
+
+    function acceptDeal() {
+      playSfx('yes');
+      document.getElementById('dealQuestion').style.display = 'none';
+      document.getElementById('dealLocked').classList.add('show');
+
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 80,
+          spread: 75,
+          origin: { y: 0.7 },
+          colors: ['#00f5d4', '#ff4d8d', '#ffd166', '#9d4edd']
+        });
+      }
+    }
+
+    function replayAll() {
+      const vid = document.getElementById('memoryVideo');
+      if (vid) vid.pause();
+
+      // Reset Candle
+      candleBlown = false;
+      document.getElementById('candleFlame').classList.remove('blown');
+      ['smoke1', 'smoke2', 'smoke3'].forEach(id => {
+        document.getElementById(id).classList.remove('active');
+      });
+      document.getElementById('cakeStickerWrap').classList.remove('anim-celebrate');
+      document.getElementById('cakeHeading').textContent = 'Make a wish & tap the candle to blow it out! 🕯️';
+      document.getElementById('tapHint').style.display = 'block';
+      document.getElementById('birthdayBanner').classList.remove('show');
+      document.getElementById('cakeNextBtn').style.display = 'none';
+
+      // Reset Balloons
+      poppedCount = 0;
+      document.getElementById('balloonCounter').textContent = '0 of 3 popped 💥';
+      document.getElementById('balloonsRow').style.display = 'flex';
+      document.querySelectorAll('.balloon-btn').forEach(b => b.classList.remove('popped'));
+      document.getElementById('titlesStack').innerHTML = '';
+      document.getElementById('balloonsNextBtn').style.display = 'none';
+
+      // Reset Deal Box
+      dealDodgeCount = 0;
+      const noBtn = document.getElementById('dealNoBtn');
+      const yesBtn = document.getElementById('dealYesBtn');
+      noBtn.style.position = 'static';
+      noBtn.textContent = 'Paise nahi hain 🙈';
+      yesBtn.style.transform = 'scale(1)';
+      document.getElementById('dealQuestion').style.display = 'block';
+      document.getElementById('dealLocked').classList.remove('show');
+
+      goToStep(1);
+    }
+  </script>
+</body>
+</html>
